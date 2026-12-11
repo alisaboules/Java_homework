@@ -39,8 +39,7 @@ public class ReportPrinter {
         .sorted(Map.Entry.<Address, Integer>comparingByValue(Comparator.reverseOrder()))
         .forEach(entry -> {
           Address a = entry.getKey();
-          out.printf("%s, %s, д. %d, этажей: %d%n",
-              a.city(), a.street(), a.house(), a.floor());
+          out.printf("%s, %s, д. %d, этажей: %d%n", a.city(), a.street(), a.house(), a.floor());
           out.printf("    Количество повторений: %d%n", entry.getValue());
         });
   }
@@ -50,9 +49,11 @@ public class ReportPrinter {
 
     Map<String, int[]> sorted = new TreeMap<>(floorStatistics);
 
-    int cityWidth = Math.max(CITY_TITLE.length(),
-        sorted.keySet().stream().mapToInt(String::length).max().orElse(0))
-        + CITY_COLUMN_PADDING;
+    int cityWidth =
+        Math.max(
+                CITY_TITLE.length(),
+                sorted.keySet().stream().mapToInt(String::length).max().orElse(0))
+            + CITY_COLUMN_PADDING;
     String cityFormat = "%-" + cityWidth + "s";
     String floorTitleFormat = "%" + (COLUMN_WIDTH - 4) + "d эт.";
     String countFormat = "%" + COLUMN_WIDTH + "d";

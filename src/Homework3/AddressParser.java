@@ -6,5 +6,5 @@ import java.util.function.Consumer;
 
 public interface AddressParser {
 
-    void parse(Path file, Consumer<Address> consumer) throws IOException;
+  void parse(Path file, Consumer<Address> consumer) throws IOException;
 }

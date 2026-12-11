@@ -22,8 +22,10 @@ public class ConsoleApp {
   }
 
   public void run() {
-    out.println("Введите путь до файла-справочника (.csv или .xml) либо '" + EXIT_COMMAND
-        + "' (или Ctrl+D / Ctrl+Z) для выхода.");
+    out.println(
+        "Введите путь до файла-справочника (.csv или .xml) либо '"
+            + EXIT_COMMAND
+            + "' (или Ctrl+D / Ctrl+Z) для выхода.");
     while (true) {
       out.print("> ");
       out.flush();
@@ -49,9 +51,14 @@ public class ConsoleApp {
   private void processSafely(String rawPath) {
     try {
       process(unquote(rawPath));
-    } catch (Exception e) {
-      out.println("Ошибка: " + e.getMessage());
+    } catch (IOException | IllegalArgumentException e) {
+      out.println("Ошибка: " + describe(e));
     }
+  }
+
+  private static String describe(Exception e) {
+    String message = e.getMessage();
+    return message != null ? message : e.getClass().getSimpleName();
   }
 
   private void process(String pathText) throws IOException {

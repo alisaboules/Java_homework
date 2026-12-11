@@ -17,8 +17,9 @@ public class StatisticsService {
     int floor = address.floor();
 
     if (floor >= MIN_FLOOR && floor <= MAX_FLOOR) {
-      int[] counts = floorStatistics.computeIfAbsent(
-          address.city(), city -> new int[MAX_FLOOR - MIN_FLOOR + 1]);
+      int[] counts =
+          floorStatistics.computeIfAbsent(
+              address.city(), city -> new int[MAX_FLOOR - MIN_FLOOR + 1]);
 
       counts[floor - MIN_FLOOR]++;
     }

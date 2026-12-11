@@ -1,14 +1,14 @@
 package Homework3;
 
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLStreamConstants;
-import javax.xml.stream.XMLStreamException;
-import javax.xml.stream.XMLStreamReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.function.Consumer;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLStreamConstants;
+import javax.xml.stream.XMLStreamException;
+import javax.xml.stream.XMLStreamReader;
 
 public class XmlAddressParser implements AddressParser {
 
@@ -29,7 +29,8 @@ public class XmlAddressParser implements AddressParser {
       XMLStreamReader reader = factory.createXMLStreamReader(in);
       try {
         while (reader.hasNext()) {
-          if (reader.next() == XMLStreamConstants.START_ELEMENT && ITEM_TAG.equals(reader.getLocalName())) {
+          if (reader.next() == XMLStreamConstants.START_ELEMENT
+              && ITEM_TAG.equals(reader.getLocalName())) {
             consumer.accept(readItem(reader));
           }
         }
@@ -50,7 +51,10 @@ public class XmlAddressParser implements AddressParser {
           Integer.parseInt(requireAttribute(reader, "floor").trim()));
     } catch (NumberFormatException e) {
       throw new IOException(
-          "XML: некорректный номер дома или этаж (строка " + reader.getLocation().getLineNumber() + ")", e);
+          "XML: некорректный номер дома или этаж (строка "
+              + reader.getLocation().getLineNumber()
+              + ")",
+          e);
     }
   }
 
@@ -58,7 +62,11 @@ public class XmlAddressParser implements AddressParser {
     String value = reader.getAttributeValue(null, name);
     if (value == null) {
       throw new IOException(
-          "XML: у элемента <item> нет атрибута '" + name + "' (строка " + reader.getLocation().getLineNumber() + ")");
+          "XML: у элемента <item> нет атрибута '"
+              + name
+              + "' (строка "
+              + reader.getLocation().getLineNumber()
+              + ")");
     }
     return value;
   }
